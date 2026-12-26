@@ -1,0 +1,22 @@
+name: Verify the classification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Binary grids and all admissible strip widths
+        run: python3 census.py
+      - name: Separate search by two-height diagrams
+        run: python3 audit.py
+      - name: Verify coordinates, volume families and triangle meshes
+        run: |
+          python3 check.py
+          python3 families.py
+          python3 meshes.py
